@@ -1,0 +1,566 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .card-wrap {
+    background: #0a0a0c;
+    border-radius: 20px;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    color: #f0ead6;
+    border: 1px solid #2a2520;
+  }
+
+  .hero {
+    background: #100800;
+    padding: 32px 28px 24px;
+    text-align: center;
+    border-bottom: 1px solid #3a2000;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c8902a55, transparent);
+  }
+
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .top-badge {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c8902a;
+    border: 0.5px solid #3a2800;
+    border-radius: 20px;
+    padding: 3px 12px;
+  }
+
+  .title-main {
+    font-size: 38px;
+    font-weight: 700;
+    color: #f5c96a;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 2px;
+  }
+
+  .title-city {
+    font-size: 14px;
+    color: #9a7a45;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .heroes-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .hero-chip {
+    background: rgba(200,144,42,0.15);
+    border: 1px solid #c8902a;
+    border-radius: 40px;
+    padding: 7px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #f5c96a;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 0 28px;
+    padding: 16px 0;
+    border-bottom: 0.5px solid #1e1800;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 17px;
+    font-weight: 500;
+    color: #f5c96a;
+    display: block;
+  }
+
+  .stat-lbl {
+    font-size: 10px;
+    color: #6a5a40;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .depart-banner {
+    margin: 16px 20px;
+    background: linear-gradient(90deg, #1a0e00, #221200, #1a0e00);
+    border: 1px solid #c8902a;
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .depart-time {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f5c96a;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .depart-info { flex: 1; }
+
+  .depart-title {
+    font-size: 12px;
+    color: #c8902a;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+
+  .depart-sub {
+    font-size: 11px;
+    color: #7a6040;
+  }
+
+  .dress-section {
+    margin: 0 20px 4px;
+    background: rgba(255,140,0,0.05);
+    border: 0.5px dashed #3a2500;
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+
+  .dress-lbl {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #c8902a;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid #2e2010;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 11px;
+    color: #b08040;
+  }
+
+  .route-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #c8902a;
+    text-transform: uppercase;
+    padding: 18px 20px 8px;
+  }
+
+  .stop {
+    margin: 0 16px 4px;
+    background: #111111;
+    border: 0.5px solid #222;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .stop.anchor {
+    background: #150f00;
+    border: 1px solid #c8902a;
+  }
+
+  .num-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #1e1400;
+    border: 1px solid #6a4a10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #c8902a;
+  }
+
+  .num.gold {
+    background: #c8902a;
+    color: #0a0a0c;
+    border-color: #f5c96a;
+    font-size: 13px;
+  }
+
+  .connector {
+    width: 1px;
+    flex: 1;
+    background: #2a2010;
+    margin: 3px auto;
+    min-height: 16px;
+  }
+
+  .sinfo { flex: 1; }
+
+  .sname {
+    font-size: 15px;
+    font-weight: 500;
+    color: #f0ead6;
+    margin-bottom: 1px;
+  }
+
+  .sname.gold { color: #f5c96a; }
+
+  .saddr {
+    font-size: 11px;
+    color: #5a4830;
+    margin-bottom: 6px;
+  }
+
+  .sdesc {
+    font-size: 12px;
+    color: #8a7050;
+    line-height: 1.5;
+    margin-bottom: 7px;
+  }
+
+  .shot-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,70,0,0.07);
+    border: 0.5px solid #4a1800;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #d47050;
+    margin-bottom: 5px;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .price-chip {
+    background: rgba(255,200,50,0.07);
+    border: 0.5px solid #3a2800;
+    border-radius: 6px;
+    padding: 2px 9px;
+    font-size: 11px;
+    color: #c8902a;
+    font-weight: 500;
+  }
+
+  .time-chip {
+    font-size: 11px;
+    color: #5a4830;
+  }
+
+  .walk-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 28px;
+    font-size: 11px;
+    color: #3a2e1a;
+  }
+
+  .walk-row::before, .walk-row::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: #1e1a12;
+  }
+
+  .budget-block {
+    margin: 16px 16px 0;
+    background: #150f00;
+    border: 1px solid #c8902a;
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .budget-lbl {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #c8902a;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .budget-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .bitem {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid #2a2010;
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+
+  .bitem-l { font-size: 10px; color: #5a4830; margin-bottom: 3px; }
+  .bitem-v { font-size: 16px; font-weight: 500; color: #f5c96a; }
+  .bitem-s { font-size: 10px; color: #5a4830; margin-top: 2px; }
+
+  .total-row {
+    border-top: 0.5px solid #2a2010;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .total-l { font-size: 12px; color: #8a7050; }
+  .total-v { font-size: 22px; font-weight: 700; color: #f5c96a; }
+
+  .rules-block {
+    margin: 12px 16px 0;
+    background: #111;
+    border: 0.5px solid #222;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .rules-lbl {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #c8902a;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .rule {
+    display: flex;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 0.5px solid #1a1a1a;
+    font-size: 12px;
+    color: #8a7050;
+    line-height: 1.4;
+  }
+
+  .rule:last-child { border-bottom: none; }
+  .rn { color: #c8902a; flex-shrink: 0; font-weight: 500; }
+
+  .footer {
+    text-align: center;
+    padding: 20px 0 24px;
+    font-size: 10px;
+    color: #3a2e1a;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+</style>
+
+<div class="card-wrap">
+
+  <div class="hero">
+    <div class="badge-row">
+      <div class="top-badge">мальчишник</div>
+      <div class="top-badge">невский проспект</div>
+      <div class="top-badge">all on foot</div>
+    </div>
+    <div class="title-main">VEGAS NIGHT</div>
+    <div class="title-city">Санкт-Петербург</div>
+    <div class="heroes-row">
+      <div class="hero-chip">🎰 Максим</div>
+      <div class="hero-chip">🎲 Даня</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><span class="stat-val">7</span><span class="stat-lbl">бойцов</span></div>
+    <div class="stat"><span class="stat-val">5</span><span class="stat-lbl">баров</span></div>
+    <div class="stat"><span class="stat-val">~3 км</span><span class="stat-lbl">пешком</span></div>
+    <div class="stat"><span class="stat-val">≈3 200₽</span><span class="stat-lbl">с носа</span></div>
+  </div>
+
+  <div class="depart-banner">
+    <div class="depart-time">18:00</div>
+    <div class="depart-info">
+      <div class="depart-title">Время выезда</div>
+      <div class="depart-sub">Встреча у Del Mar — Невский пр., 52. Опоздавший ставит раунд шотов.</div>
+    </div>
+  </div>
+
+  <div class="dress-section">
+    <div class="dress-lbl">👔 Дресс-код — обязателен</div>
+    <div class="tags">
+      <div class="tag">Яркая рубашка / Вегас-стиль</div>
+      <div class="tag">Пиджак приветствуется</div>
+      <div class="tag">Что-то блестящее — плюс в карму</div>
+      <div class="tag">Белая майка — ЗАПРЕЩЕНО</div>
+      <div class="tag">Духи — обязательно</div>
+      <div class="tag">Галстук = двойной тост за тебя</div>
+    </div>
+  </div>
+
+  <div class="route-label">📍 Маршрут — всё пешком</div>
+
+  <div class="stop anchor">
+    <div class="num-wrap">
+      <div class="num gold">★</div>
+      <div class="connector"></div>
+    </div>
+    <div class="sinfo">
+      <div class="sname gold">Del Mar — Сбор. Старт.</div>
+      <div class="saddr">Невский пр., 52 · 18:00</div>
+      <div class="sdesc">Точка сбора. Первый коктейль на каждого, общее фото, зачитываем правила вечера. Отсюда — никто не уходит трезвым.</div>
+      <div class="meta">
+        <div class="price-chip">~2 100 ₽</div>
+        <div class="time-chip">7 коктейлей · ~45 мин</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk-row">пешком ~2 мин · через дорогу</div>
+
+  <div class="stop">
+    <div class="num-wrap">
+      <div class="num">1</div>
+      <div class="connector"></div>
+    </div>
+    <div class="sinfo">
+      <div class="sname">Tvoya Ostanovochka</div>
+      <div class="saddr">Невский пр., 51 · ~19:00</div>
+      <div class="sdesc">142 домашние настойки — это не шутка. Специализированное место именно на настойках. Берём по шоту каждый — тут выбор сумасшедший.</div>
+      <div class="shot-pill">🔥 ШОТ №1 — из 142 видов настойки на ваш вкус (~120 ₽/шт)</div>
+      <div class="meta">
+        <div class="price-chip">~840 ₽</div>
+        <div class="time-chip">7 шотов · ~30 мин</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk-row">пешком ~8 мин · по Маяковского</div>
+
+  <div class="stop">
+    <div class="num-wrap">
+      <div class="num">2</div>
+      <div class="connector"></div>
+    </div>
+    <div class="sinfo">
+      <div class="sname">ROOM 13</div>
+      <div class="saddr">ул. Маяковского, 10 · ~19:45</div>
+      <div class="sdesc">Культовый бар с авторскими настойками и наливками, рейтинг 4.7. Атмосфера — уютный подвал, всё серьёзно. Тут делают лучшие шоты в округе.</div>
+      <div class="shot-pill">🔥 ШОТ №2 — фирменная наливка ROOM 13 (~150 ₽/шт)</div>
+      <div class="meta">
+        <div class="price-chip">~1 050 ₽</div>
+        <div class="time-chip">7 шотов · ~35 мин</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk-row">пешком ~5 мин · Восстания</div>
+
+  <div class="stop">
+    <div class="num-wrap">
+      <div class="num">3</div>
+      <div class="connector"></div>
+    </div>
+    <div class="sinfo">
+      <div class="sname">Orthodox Bar</div>
+      <div class="saddr">ул. Восстания, 4 · ~20:30</div>
+      <div class="sdesc">Один из лучших баров Питера — рейтинг 4.7. Легендарные «Братья Карамазовы» — тройной шот-сет с историей. Берём по шоту из авторских настоек.</div>
+      <div class="shot-pill">🔥 ШОТ №3 — авторская настойка (~180 ₽/шт)</div>
+      <div class="meta">
+        <div class="price-chip">~1 260 ₽</div>
+        <div class="time-chip">7 шотов · ~40 мин</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk-row">пешком ~10 мин · по Рубинштейна</div>
+
+  <div class="stop">
+    <div class="num-wrap">
+      <div class="num">4</div>
+    </div>
+    <div class="sinfo">
+      <div class="sname">Mr. Rowdy & Co 🏁</div>
+      <div class="saddr">ул. Рубинштейна, 27 · ~21:30</div>
+      <div class="sdesc">Финал на главной барной улице Питера. Рейтинг 4.8 — лучший бар района. Берём коктейли, последний тост за именинников, расслабляемся. Отсюда — куда глаза глядят.</div>
+      <div class="shot-pill">🥂 ФИНАЛЬНЫЙ ТОСТ — за Макса и Даню! Коктейль на выбор</div>
+      <div class="meta">
+        <div class="price-chip">~2 100 ₽</div>
+        <div class="time-chip">7 коктейлей · до упора</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="budget-block">
+    <div class="budget-lbl">💰 Бюджет на 7 человек</div>
+    <div class="budget-grid">
+      <div class="bitem">
+        <div class="bitem-l">Del Mar (старт)</div>
+        <div class="bitem-v">2 100 ₽</div>
+        <div class="bitem-s">7 коктейлей</div>
+      </div>
+      <div class="bitem">
+        <div class="bitem-l">Шоты × 3 бара</div>
+        <div class="bitem-v">3 150 ₽</div>
+        <div class="bitem-s">21 шот итого</div>
+      </div>
+      <div class="bitem">
+        <div class="bitem-l">Mr. Rowdy (финал)</div>
+        <div class="bitem-v">2 100 ₽</div>
+        <div class="bitem-s">7 коктейлей</div>
+      </div>
+    </div>
+    <div class="total-row">
+      <div class="total-l">Итого на человека</div>
+      <div class="total-v">≈ 3 200 ₽</div>
+    </div>
+  </div>
+
+  <div class="rules-block">
+    <div class="rules-lbl">🎲 Законы вечера</div>
+    <div class="rule"><div class="rn">1.</div><div>Макс и Даня <strong style="color:#d4b06a;">не платят за шоты</strong> — это закон Vegas Night, он выше конституции</div></div>
+    <div class="rule"><div class="rn">2.</div><div>Опоздал к 18:00 — ставишь раунд шотов на всю банду без права обжалования</div></div>
+    <div class="rule"><div class="rn">3.</div><div>На каждом баре — фото всей компании. Кто не вписался в кадр — повторяет шот за свой счёт</div></div>
+    <div class="rule"><div class="rn">4.</div><div>Произнёс слово «работа» — танцуешь соло под любой трек в баре прямо сейчас</div></div>
+    <div class="rule"><div class="rn">5.</div><div>Уйти раньше финала — только с разрешения «совета». Голосуют все 7. Большинство решает.</div></div>
+    <div class="rule"><div class="rn">6.</div><div>Тост за именинников — на каждой точке. Без тоста бар не засчитывается, идём пить снова.</div></div>
+  </div>
+
+  <div class="footer">Макс & Даня — последняя свободная ночь ✦ Vegas style · Nevsky spirit</div>
+
+</div>
